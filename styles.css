@@ -1,0 +1,174 @@
+/* RESET BÁSICO */
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* TITULOS */
+h2, h3 {
+  margin-top: 0;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* TARJETAS */
+.card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* FORMULARIO */
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-row label {
+  width: 100%;
+  font-weight: bold;
+}
+
+input {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* BOTONES */
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button.secondary {
+  background: #16a34a;
+}
+
+button.secondary:hover {
+  background: #15803d;
+}
+
+/* TABLA */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th {
+  background: #e5e7eb;
+}
+
+th, td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* TOTALES */
+.total {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* LISTAS */
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+/* ===================== */
+/* ====== MOBILE ====== */
+/* ===================== */
+@media (max-width: 768px) {
+
+  body {
+    padding: 10px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+
+  /* Cards más compactas */
+  .card {
+    padding: 15px;
+  }
+
+  /* Formulario en columna */
+  .form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-row input,
+  .form-row button {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  /* Botones más grandes */
+  button {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  /* Tabla con scroll horizontal */
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 600px;
+    font-size: 14px;
+  }
+
+  th, td {
+    padding: 6px;
+  }
+
+  /* Totales */
+  .total {
+    font-size: 16px;
+  }
+
+}

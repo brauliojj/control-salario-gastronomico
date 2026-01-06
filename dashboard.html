@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <!-- IMPORTANTE PARA MÓVIL -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- BIENVENIDA -->
+  <div class="card">
+    <h2>Bienvenido</h2>
+    <p id="usuario"></p>
+  </div>
+
+  <!-- CARGAR JORNADA -->
+  <div class="card">
+    <h3>Cargar jornada</h3>
+
+    <div class="form-row">
+      <input type="date" id="fecha">
+      <input type="time" id="entrada">
+      <input type="time" id="salida">
+      <input type="number" id="salario" placeholder="Salario por hora">
+      <button onclick="guardarJornada()">Guardar</button>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="card">
+    <h3>Mis jornadas</h3>
+
+    <!-- CONTENEDOR MOBILE -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Entrada</th>
+            <th>Salida</th>
+            <th>Horas</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+    </div>
+
+    <div id="total-general" class="total">Total: 0 Gs</div>
+  </div>
+
+  <!-- TOTALES -->
+  <div class="card">
+    <h3>Total por semana</h3>
+    <ul id="lista-semana"></ul>
+
+    <h3>Total por mes</h3>
+    <ul id="lista-mes"></ul>
+
+    <h3>Total por año</h3>
+    <ul id="lista-anio"></ul>
+  </div>
+
+  <!-- ACCIONES -->
+  <div class="card">
+    <button class="secondary" onclick="exportarExcel()">Exportar Excel</button>
+    <button onclick="exportarPDF()">Exportar PDF</button>
+    <button onclick="logout()">Cerrar sesión</button>
+  </div>
+
+</div>
+
+<!-- LIBRERÍAS -->
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- SCRIPT PRINCIPAL -->
+<script type="module">
+  import { supabase } from "./js/supabase.js";
+  import {
+    guardarJornada,
+    cargarJornadas,
+    totalPorSemana,
+    totalPorMes,
+    totalPorAnio,
+    exportarExcel,
+    exportarPDF
+  } from "./js/jornadas.js";
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    window.location.href = "index.html";
+  }
+
+  document.getElementById("usuario").innerText = user.email;
+
+  window.guardarJornada = guardarJornada;
+  window.exportarExcel = exportarExcel;
+  window.exportarPDF = exportarPDF;
+
+  window.logout = async () => {
+    await supabase.auth.signOut();
+    window.location.href = "index.html";
+  };
+
+  cargarJornadas();
+  totalPorSemana();
+  totalPorMes();
+  totalPorAnio();
+</script>
+
+</body>
+</html>
